@@ -1,0 +1,17 @@
+ Imagen base de Apache
+FROM httpd:2.4
+
+# Copia el sitio estático al DocumentRoot de Apache
+COPY index.html /usr/local/apache2/htdocs/index.html
+
+# Habilita compresión y cabeceras básicas (opcional)
+RUN sed -i 's/^#LoadModule deflate_module/LoadModule deflate_module/' /usr/local/apache2/conf/httpd.conf \
+ && sed -i 's/^#LoadModule headers_module/LoadModule headers_module/' /usr/local/apache2/conf/httpd.conf \
+ && echo "\
+<IfModule mod_headers.c>\n\
+  Header always set X-Content-Type-Options nosniff\n\
+  Header set Cache-Control \"public, max-age=31536000\"\n\
+</IfModule>\n" >> /usr/local/apache2/conf/httpd.conf
+
+EXPOSE 80
+
